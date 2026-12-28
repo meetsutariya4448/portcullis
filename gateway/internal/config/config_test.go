@@ -1,6 +1,7 @@
 package config
 
 import (
+	"math"
 	"strings"
 	"testing"
 	"time"
@@ -460,6 +461,12 @@ func TestConfig_Validate_RejectsOutOfRangeSampleRatio(t *testing.T) {
 func TestConfig_Validate_RejectsNegativeSampleRatio(t *testing.T) {
 	cfg := validConfig()
 	cfg.Tracing.SampleRatio = -0.1
+	assertValidateError(t, cfg, "sample_ratio must be in [0,1]")
+}
+
+func TestConfig_Validate_RejectsNaNSampleRatio(t *testing.T) {
+	cfg := validConfig()
+	cfg.Tracing.SampleRatio = math.NaN()
 	assertValidateError(t, cfg, "sample_ratio must be in [0,1]")
 }
 
