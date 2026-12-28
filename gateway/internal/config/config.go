@@ -531,7 +531,7 @@ func (a Admission) validate() error {
 }
 
 func (t Tracing) validate() error {
-	if t.SampleRatio < 0 || t.SampleRatio > 1 {
+	if !(t.SampleRatio >= 0 && t.SampleRatio <= 1) {
 		return fmt.Errorf("tracing: sample_ratio must be in [0,1], got %v", t.SampleRatio)
 	}
 	if t.Enabled && t.OTLPEndpoint == "" {
